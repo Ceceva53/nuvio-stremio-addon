@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: nuvio-stremio-addon
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: unzip -o nuvio-stremio-adapter-build-fixed.zip -d . && cd nuvio-stremio-addon && npm install
+    startCommand: cd nuvio-stremio-addon && npm start
+    healthCheckPath: /manifest.json
+    autoDeploy: true
